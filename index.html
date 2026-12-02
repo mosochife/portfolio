@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <!-- === SEO META TAGS === -->
+  <title>mosochife — Developer Portfolio</title>
+  <meta name="description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
+  <meta name="keywords" content="mosochife, portfolio, full-stack developer, javascript, typescript, react, nodejs, projects, software developer">
+  <meta name="author" content="mosochife">
+
+  <!-- === OpenGraph / Social Meta === -->
+  <meta property="og:title" content="mosochife — Developer Portfolio">
+  <meta property="og:description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mosochife.github.io/portfolio/">
+  <meta property="og:image" content="https://via.placeholder.com/1200x628/1f2937/ffffff?text=mosochife+Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="mosochife Portfolio">
+
+  <!-- === Twitter Cards === -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="mosochife — Developer Portfolio">
+  <meta name="twitter:description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
+  <meta name="twitter:image" content="https://via.placeholder.com/1200x628/1f2937/ffffff?text=mosochife+Portfolio">
+
+  <!-- === JSON-LD Structured Data === -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "mosochife",
+    "description": "Full‑Stack Developer & Systems Enthusiast",
+    "url": "https://mosochife.github.io/portfolio/",
+    "image": "https://via.placeholder.com/512x512/1f2937/ffffff?text=mosochife",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "USA"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/mosochife",
+      "https://github.com/mosochife"
+    ]
+  }
+  </script>
+
+  <!-- === Tailwind CSS via Play CDN === -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- === Custom Styles (inline critical CSS) === -->
+  <style>
+    /* Prevent FOUC while Tailwind downloads */
+    .nr-icon { display: none; }
+    * { transition: background-color 0.2s, color 0.2s; }
+  </style>
+</head>
+<body class="bg-gray-950 text-white antialiased">
+
+  <!-- ==================== Skip Link ==================== -->
+  <a href="#main-content" class="sr-only focus:focus-in focus:outline-none focus:focus-visible:text-primary focus-visible:bg-white focus-visible:opacity-100">
+    Skip to main content
+  </a>
+
+  <!-- ==================== Main Content Area ==================== -->
+  <main id="main-content">
+
+    <!-- ==================== Navigation (rendered by main.js) ==================== -->
+    <nav id="main-nav"></nav>
+
+    <!-- ==================== Hero Section ==================== -->
+    <div id="hero"></div>
+
+    <!-- ==================== About & Tech Stack ==================== -->
+    <div id="about"></div>
+
+    <!-- ==================== Featured Projects ==================== -->
+    <div id="projects"></div>
+
+    <!-- ==================== Contact Section ==================== -->
+    <div id="contact"></div>
+
+  </main>
+
+  <!-- ==================== JavaScript Modules ==================== -->
+  <script type="module">
+    import { init } from './assets/js/main.js';
+    // DOMContentLoaded ensures the HTML is parsed before we try to render
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+  <!-- ==================== Focus-Visible Polyfill (optional) ==================== -->
+  <script>
+    // Inject Tailwind’s focus-visible styles since we’re using the CDN
+    if (!window.Tailwind) {
+      document.documentElement.style.setProperty('--tw-translate-x-0', '0');
+    }
+  </script>
+</body>
+</html>
