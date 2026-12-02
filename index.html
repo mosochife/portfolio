@@ -7,24 +7,24 @@
 
   <!-- === SEO META TAGS === -->
   <title>mosochife — Developer Portfolio</title>
-  <meta name="description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
-  <meta name="keywords" content="mosochife, portfolio, full-stack developer, javascript, typescript, react, nodejs, projects, software developer">
+  <meta name="description" content="Portfolio of mosochife, Nigerian full‑stack developer showcasing scalable web and enterprise software projects.">
+  <meta name="keywords" content="mosochife, portfolio, full-stack developer, javascript, typescript, react, nodejs, africa, software developer">
   <meta name="author" content="mosochife">
 
   <!-- === OpenGraph / Social Meta === -->
   <meta property="og:title" content="mosochife — Developer Portfolio">
-  <meta property="og:description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
+  <meta property="og:description" content="Portfolio of mosochife, Nigerian full‑stack developer showcasing scalable web and enterprise software projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mosochife.github.io/portfolio/">
-  <meta property="og:image" content="https://via.placeholder.com/1200x628/1f2937/ffffff?text=mosochife+Portfolio">
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/og-image.jpg">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="mosochife Portfolio">
 
   <!-- === Twitter Cards === -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="mosochife — Developer Portfolio">
-  <meta name="twitter:description" content="Portfolio of mosochife, full‑stack developer showcasing projects, skills, and experience.">
-  <meta name="twitter:image" content="https://via.placeholder.com/1200x628/1f2937/ffffff?text=mosochife+Portfolio">
+  <meta name="twitter:description" content="Portfolio of mosochife, Nigerian full‑stack developer showcasing scalable web and enterprise software projects.">
+  <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/twitter-card.jpg">
 
   <!-- === JSON-LD Structured Data === -->
   <script type="application/ld+json">
@@ -32,17 +32,18 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "mosochife",
-    "description": "Full‑Stack Developer & Systems Enthusiast",
+    "description": "Full‑Stack Developer & Cloud Enthusiast based in Lagos, Nigeria",
     "url": "https://mosochife.github.io/portfolio/",
-    "image": "https://via.placeholder.com/512x512/1f2937/ffffff?text=mosochife",
+    "image": "https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/portrait.svg",
     "telephone": "",
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "USA"
+      "addressCountry": "Nigeria"
     },
     "sameAs": [
       "https://linkedin.com/in/mosochife",
-      "https://github.com/mosochife"
+      "https://github.com/mosochife",
+      "https://x.com/mosochifeNG"
     ]
   }
   </script>
@@ -50,11 +51,126 @@
   <!-- === Tailwind CSS via Play CDN === -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- === Custom Styles (inline critical CSS) === -->
+  <!-- === Google Fonts: Inter + DM Sans === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- === Custom Critical CSS (Tailwind base + glassmorphic) === -->
   <style>
-    /* Prevent FOUC while Tailwind downloads */
-    .nr-icon { display: none; }
-    * { transition: background-color 0.2s, color 0.2s; }
+    :root {
+      --bg-dark: #0d0d0d;
+      --bg-card: #1a1a1a;
+      --fg-white: #fafafa;
+      --muted: #737373;
+      --primary: #eab308;
+      --secondary: #64748b;
+      --accent: #f97316;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--fg-white);
+    }
+
+    /* Scroll reveal with IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero subtitle fade-in */
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .hero-fade.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphic navbar */
+    .glass-nav {
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      background: rgba(17, 25, 40, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Focus-visible improvements */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Scroll-to-top button */
+    #scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 100;
+    }
+    #scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    #scroll-top:hover {
+      background: var(--primary);
+      color: var(--bg-dark);
+    }
+
+    /* Project modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1000;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 900px;
+      width: 95%;
+      transform: scale(0.95) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-overlay.open .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Footer copyright year */
+    .copyright-year { display: inline-block; }
   </style>
 </head>
 <body class="bg-gray-950 text-white antialiased">
@@ -68,35 +184,256 @@
   <main id="main-content">
 
     <!-- ==================== Navigation (rendered by main.js) ==================== -->
-    <nav id="main-nav"></nav>
+    <nav id="main-nav" class="glass-nav sticky top-0 left-0 right-0 z-50"></nav>
 
     <!-- ==================== Hero Section ==================== -->
-    <div id="hero"></div>
+    <div id="hero" class="min-h-screen relative overflow-hidden pt-20">
+      <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center">
+        <div class="inline-block bg-primary/20 text-primary px-4 py-2 rounded-full mb-6 hero-fade">
+          Available for Hire
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4 hero-fade">
+          Hello, I'm <span class="text-primary">${PERSON.name}</span>
+        </h1>
+        <p class="text-lg md:text-xl max-w-2xl hero-fade mb-8">
+          ${PERSON.tagline}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#projects" class="cta-pulse inline-block bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-secondary transition-colors">
+            View Projects
+          </a>
+          <a href="#contact" class="inline-block bg-gray-200 text-gray-900 px-6 py-3 rounded-full font-medium hover:bg-gray-300 transition-colors">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+      <!-- Subtle animated background circles -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 rotate-90">
+        <div class="w-64 h-64 bg-primary/10 rounded-full animate-pulse-slow"></div>
+        <div class="w-32 h-32 bg-secondary/10 rounded-full animate-pulse-slow delay-2000"></div>
+      </div>
+    </section>
+    <!-- /Hero (hero content injected by main.js) -->
 
     <!-- ==================== About & Tech Stack ==================== -->
-    <div id="about"></div>
+    <div id="about" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <article>
+            <h2 class="text-3xl font-bold mb-6">About ${PERSON.name}</h2>
+            <p>
+              ${PERSON.role}. Based in ${PERSON.location}. I build scalable web applications and distributed systems that power modern businesses. I'm particularly interested in cloud infrastructure, developer experience, and open-source tooling that lowers the barrier to entry for African developers.
+            </p>
+            <ul class="list-disc list-inside space-y-2 mt-4">
+              <li>Building full-stack systems with Node.js, Go, and Python</li>
+              <li>Containerizing workloads with Docker & Kubernetes</li>
+              <li>Deploying on AWS and Azure</li>
+              <li>Mentoring junior developers in the Lagos tech community</li>
+            </ul>
+          </article>
+          <aside>
+            <h3 class="text-2xl font-bold mb-4">Core Tech Stack</h3>
+            <div id="tech-stack-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- Populated by main.js -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== Featured Projects ==================== -->
-    <div id="projects"></div>
+    <div id="projects" class="py-24 md:py-32">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-12">
+          <h2 class="text-3xl font-bold mb-6">Featured Projects</h2>
+          <p class="text-gray-400 mb-8 max-w-2xl">
+            Exploring scalable solutions that address real challenges across African markets — from fintech to e‑commerce.
+          </p>
+          <div class="flex flex-wrap gap-2" id="filter-pills">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="project-cards">
+          <!-- Project cards populated by main.js -->
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== Contact Section ==================== -->
-    <div id="contact"></div>
+    <div id="contact" class="py-24 md:py-32 bg-gray-900">
+      <div class="max-w-2xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-6">Get in Touch</h2>
+        <p class="text-lg mb-8">Let's collaborate on something interesting. I'm open to remote work, freelance projects, or full-time roles that impact the African tech ecosystem.</p>
+
+        <div class="flex justify-center space-x-8 mb-8">
+          ${SOCIALS.map(s => `
+            <a href="${s.url}" target="_blank" rel="noopener" class="text-gray-300 hover:text-primary transition-colors text-lg">
+              ${s.label}
+            </a>
+          `).join('')}
+        </div>
+
+        <div class="mb-8">
+          <p class="text-gray-400 mb-2">Email: <span class="font-medium" id="email-display">${PERSON.email}</span></p>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="email-copy-btn" class="inline-block bg-primary text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-secondary transition-color">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </div>
 
   </main>
 
+  <!-- ==================== Scroll-to-Top Button ==================== -->
+  <button id="scroll-top" aria-label="Scroll to top" role="button">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12l6 6l6-6"/>
+    </svg>
+  </button>
+
+  <!-- ==================== Project Detail Modal (template) ==================== -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-content" role="document">
+      <div class="flex items-end justify-between mb-4">
+        <h2 id="modal-title" class="text-2xl font-bold"></h2>
+        <button id="modal-close" aria-label="Close project modal" class="text-gray-400 hover:text-white transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <img id="modal-image" src="" alt="" class="rounded-xl w-full h-64 object-cover">
+          <p id="modal-category" class="text-sm text-gray-400 mt-2"></p>
+        </div>
+        <div>
+          <h3 id="modal-tech" class="font-medium mb-2"></h3>
+          <p id="modal-desc" class="text-gray-300 line-clamp-4"></p>
+          <div class="mt-4">
+            <a id="modal-repo" href="#" target="_blank" rel="noopener" class="inline-block bg-gray-700 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-600 transition-colors">GitHub Repo</a>
+            <a id="modal-demo" href="#" target="_blank" rel="noopener" class="inline-block bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition-colors mt-2">Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JavaScript Modules ==================== -->
   <script type="module">
-    import { init } from './assets/js/main.js';
-    // DOMContentLoaded ensures the HTML is parsed before we try to render
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
+    import { init, PERSON, SOCIALS, TECH_STACK, PROJECTS, SEO } from './assets/js/main.js';
 
-  <!-- ==================== Focus-Visible Polyfill (optional) ==================== -->
-  <script>
-    // Inject Tailwind’s focus-visible styles since we’re using the CDN
-    if (!window.Tailwind) {
-      document.documentElement.style.setProperty('--tw-translate-x-0', '0');
-    }
+    // Wait for DOMContentLoaded before rendering
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize the app (renders all sections)
+      init();
+
+      // === IntersectionObserver for scroll-reveal ===
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+      );
+
+      // Observe all .reveal elements (about sections, tech stack, projects, contact)
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // === Hero fade-in on load ===
+      const heroFades = document.querySelectorAll('.hero-fade');
+      heroFades.forEach((el, i) => {
+        setTimeout(() => el.classList.add('in'), 200 * i);
+      });
+
+      // === Scroll-to-top button logic ===
+      const scrollTopBtn = document.getElementById('scroll-top');
+      if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 400) {
+            scrollTopBtn.classList.add('visible');
+          } else {
+            scrollTopBtn.classList.remove('visible');
+          }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // === Project modal logic ===
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalTitle = document.getElementById('modal-title');
+      const modalImage = document.getElementById('modal-image');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTech = document.getElementById('modal-tech');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalRepo = document.getElementById('modal-repo');
+      const modalDemo = document.getElementById('modal-demo');
+
+      // Open modal when a project card is clicked
+      const projectCards = document.querySelectorAll('#project-cards .project-card');
+      projectCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          // Don't open modal if clicking on buttons/links inside the card
+          if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.className.includes('filter-pill')) return;
+
+          const project = Array.from(PROJECTS).find(p => p.title === card.querySelector('h3').textContent);
+          if (!project) return;
+
+          modalTitle.textContent = project.title;
+          modalImage.src = project.image || `https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-${project.title.toLowerCase().replace(/\s+/g, '-')}.svg`;
+          modalCategory.textContent = `Category: ${project.category}`;
+          modalTech.textContent = `Tech: ${project.tech.join(', ')}`;
+          modalDesc.textContent = project.description;
+          modalRepo.href = project.repo;
+          modalDemo.href = project.demo;
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden'; // prevent scroll while modal open
+        });
+      });
+
+      // Close modal on close button click
+      modalClose.addEventListener('click', () => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+
+      // Close modal on overlay click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+
+      // Close modal on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+
+      // === Dynamic copyright year ===
+      const yearSpan = document.querySelector('.copyright-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Initialize data.js exports for use in HTML (if needed)
+      window.PERSON = PERSON;
+      window.SOCIALS = SOCIALS;
+    });
   </script>
 </body>
 </html>

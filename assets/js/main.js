@@ -17,8 +17,14 @@ function renderNav() {
     </a>
   `).join('');
 
+  // Theme toggle button HTML
+  const savedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = savedTheme === 'dark' ? true : prefersDark ? true : false;
+  const themeBtnClass = isDark ? 'sun' : 'moon'; // for visual reference only
+
   nav.innerHTML = `
-    <nav class="glass-nav sticky top-0 left-0 right-0 z-50">
+    <nav class="glass-nav sticky top-0 left-0 right-0 z-50" id="main-nav">
       <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <a href="#home" class="text-2xl font-bold text-white hover:text-primary transition-colors">
           mosochife
@@ -34,8 +40,29 @@ function renderNav() {
           ${navLinks}
         </div>
       </div>
+      <!-- Theme toggle button -->
+      <button id="theme-toggle" aria-label="Toggle dark/light mode" class="p-2 rounded-md hover:bg-white/10 transition-colors" style="color: ${isWhite() ? '#111827' : '#fafafa'}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <!-- Moon for dark mode -->
+          <circle cx="12" cy="12" r="5"></circle>
+          <!-- Sun for light mode (hidden when dark) -->
+          <line x1="12" y1="1" x2="12" y2="3" stroke-width="2" opacity="${isDark ? 0 : 1}"></line>
+          <line x1="12" y1="21" x2="12" y2="23" stroke-width="2" opacity="${isDark ? 0 : 1}"></line>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke-width="2" opacity="${isDark ? 0 : 1}"></line>
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" stroke-width="2" opacity="${isDark ? 0 : 1}"></line>
+        </svg>
+      </button>
     </nav>
   `;
+}
+
+/**
+ * Helper: check if the current text color would be legible against the background.
+ * Simplified: returns true if we should use dark text on light bg.
+ */
+function isWhite() {
+  // If prefers-color-scheme is dark, we're in dark mode → text should be light → return false
+  return !window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 /**
@@ -262,22 +289,21 @@ export function init() {
   renderProjects();
   renderContact();
 
-  // Theme toggle (dark / light) — toggles <html> class
+  // Theme toggle — toggles data-theme attribute (Tailwind CDN supported values: "dark", "light")
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
-    // Check for saved preference or system preference
+    // Set initial theme from localStorage or system preference
     const saved = localStorage.getItem('theme');
-    if (saved) { document.documentElement.classList.toggle('light-mode', saved === 'light'); }
-    else { document.documentElement.classList.toggle('dark-mode', !(window.matchMedia('(prefers-color-scheme: light)').matches)); }
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const html = document.documentElement;
+    if (saved) { html.setAttribute('data-theme', saved); }
+    else { html.setAttribute('data-theme', prefersDark ? 'dark' : 'light'); }
 
     themeToggle.addEventListener('click', () => {
-      if (document.documentElement.classList.contains('light-mode')) {
-        document.documentElement.classList.remove('light-mode');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.classList.add('light-mode');
-        localStorage.setItem('theme', 'light');
-      }
+      const current = html.getAttribute('data-theme');
+      const newTheme = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
     });
   }
 }
