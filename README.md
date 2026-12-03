@@ -1,6 +1,6 @@
-# mosochife Developer Portfolio
+# Ochife Moses Developer Portfolio
 
-A sleek, dark-first modern developer portfolio showcasing scalable web and enterprise software projects, built by **mosochife** — a Nigerian full‑stack developer based in Lagos.
+A sleek, dark-first modern developer portfolio showcasing full-stack web architecture and responsive frontend systems, built by **Ochife Moses** — a Nigerian Full-Stack Software Engineer & Frontend Developer based in Otukpo.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-https%3A%2F%2Fmosochife.github.io%2Fportfolio-brightgreen?style=for-the-badge)](https://mosochife.github.io/portfolio/)
 [![Tech Stack](https://img.shields.io/badge/Tech%20Stack-HTML5%20%7C%20Tailwind%20CSS%20%7C%20Vanilla%20ES6%2B%20JS-ff69b4?style=for-the-badge)](https://mosochife.github.io/portfolio/)
@@ -27,9 +27,7 @@ A sleek, dark-first modern developer portfolio showcasing scalable web and enter
 |--------|------|
 | **GitHub** | [https://github.com/mosochife](https://github.com/mosochife) |
 | **Portfolio** | [https://mosochife.github.io/portfolio/](https://mosochife.github.io/portfolio/) |
-| **LinkedIn** | [https://linkedin.com/in/mosochife](https://linkedin.com/in/mosochife) |
-| **X (Twitter)** | [https://x.com/mosochifeNG](https://x.com/mosochifeNG) |
-| **Email** | <mosochife.ng@protonmail.com> |
+| **Email** | <ochife.moses@example.com> |
 
 *Feel free to reach out for collaborations, remote roles, or mentorship opportunities within the African tech ecosystem.*
 
