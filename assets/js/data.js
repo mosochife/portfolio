@@ -8,7 +8,7 @@ export const PERSON = {
   tagline: 'Building tools that solve real problems',
   role: 'Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder',
   location: 'Otukpo, Nigeria',
-  email: 'ochife.moses@example.com',
+  email: 'ochifemoses1988@gmail.com',
   github: 'https://github.com/mosochife',
   availability: 'Available for hire',
 };
@@ -16,7 +16,7 @@ export const PERSON = {
 // Professional social / public links
 export const SOCIALS = [
   { label: 'GitHub', url: 'https://github.com/mosochife', icon: 'github' },
-  { label: 'Email', url: 'mailto:ochife.moses@example.com', icon: 'email' },
+  { label: 'Email', url: 'mailto:ochifemoses1988@gmail.com', icon: 'email' },
 ];
 
 // Core tech stack — Python Developer, AI Workflows, and Full-Stack Web Engineering focused
@@ -36,37 +36,67 @@ export const TECH_STACK = [
   { name: 'AWS', category: 'cloud', level: 'Intermediate' },
 ];
 
-// Featured projects — curated for Ochife Moses's Full-Stack & Frontend engineering practice
+// Featured projects — curated for Ochife Moses's civic-tech, language preservation, health-tech, and voice-AI practice
 export const PROJECTS = [
   {
     id: 1,
-    title: 'Agentic Developer Portfolio & OpenCode Swarm',
-    description: 'Multi-agent orchestrated portfolio engineered with OpenCode v2 concurrent sub-agents (architect, ui-builder, content-engineer, qa-reviewer), modular ES6+ JS, and Tailwind CSS. Demonstrates agentic development workflows and clean modular separation of concerns.',
+    title: 'Community Issue Reporter',
+    description: 'Civic reporting web application empowering local residents to log, track, and resolve neighborhood infrastructure and public service issues in real time, built with Python Flask, PostgreSQL, and Tailwind CSS.',
     category: 'Full-Stack',
-    tech: ['OpenCode v2', 'Tailwind CSS', 'ES6+', 'Modular JS', 'IntersectionObserver'],
-    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-agentic-portfolio.svg',
-    demo: 'https://mosochife.github.io/portfolio/',
-    repo: 'https://github.com/mosochife/portfolio',
+    tech: ['Python', 'Flask', 'PostgreSQL', 'Tailwind CSS', 'HTML5', 'JavaScript'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-community-issue-reporter.svg',
+    demo: 'https://community-issue-reporter.vercel.app',
+    repo: 'https://github.com/mosochife/community-issue-reporter',
   },
   {
     id: 2,
-    title: 'Fintech Dashboard for African Markets',
-    description: 'A secure, responsive admin dashboard enabling real‑time transaction monitoring and analytics for cross‑border payments in African markets.',
+    title: 'Community SecurityGuard',
+    description: 'Neighborhood safety and rapid alert coordination tool designed to strengthen local vigilance, emergency communication, and community response, built with Python Django, Socket.io, and Tailwind CSS.',
     category: 'Full-Stack',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Docker', 'Tailwind CSS'],
-    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-fintech-dashboard.svg',
-    demo: 'https://fintech-dashboard-demo.vercel.app',
-    repo: 'https://github.com/mosochife/fintech-dashboard',
+    tech: ['Python', 'Django', 'Socket.io', 'Tailwind CSS', 'HTML5', 'JavaScript'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-community-securityguard.svg',
+    demo: 'https://community-securityguard.vercel.app',
+    repo: 'https://github.com/mosochife/community-securityguard',
   },
   {
     id: 3,
-    title: 'React Frontend Toolkit',
-    description: 'A collection of reusable React components, hooks, and utility functions designed for rapid frontend prototyping and production-grade web applications.',
+    title: 'Idoma FlashApp',
+    description: 'Interactive language-learning flashcard application preserving and teaching the Idoma language with spaced-repetition study cards and pronunciation support, built with Python, React, and Web Speech API.',
     category: 'Frontend',
-    tech: ['React', 'TypeScript', 'Vite', 'React Query', 'Tailwind CSS'],
-    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-react-toolkit.svg',
-    demo: 'https://react-toolkit-demo.vercel.app',
-    repo: 'https://github.com/mosochife/react-toolkit',
+    tech: ['Python', 'React', 'Web Speech API', 'TensorFlow.js', 'Tailwind CSS'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-idoma-flashapp.svg',
+    demo: 'https://idoma-flashapp.vercel.app',
+    repo: 'https://github.com/mosochife/idoma-flashapp',
+  },
+  {
+    id: 4,
+    title: 'Salutia',
+    description: 'Digital health and wellness companion tool built to simplify personal health tracking, guided wellness routines, and accessible everyday care insights, built with Python, Node.js, and Tailwind CSS.',
+    category: 'Full-Stack',
+    tech: ['Python', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'HTML5', 'JavaScript'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main-project-salutia.svg',
+    demo: 'https://salutia.vercel.app',
+    repo: 'https://github.com/mosochife/salutia',
+  },
+  {
+    id: 5,
+    title: 'Scientific Voice Calculator',
+    description: 'Hands-free scientific calculator powered by speech recognition and mathematical expression parsing for rapid voice-driven calculations, built with Python, Web Speech API, and TensorFlow.js.',
+    category: 'Frontend',
+    tech: ['Python', 'Web Speech API', 'TensorFlow.js', 'React', 'Tailwind CSS'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main-project-voice-calc.svg',
+    demo: 'https://voice-calculator.vercel.app',
+    repo: 'https://github.com/mosochife/scientific-voice-calculator',
+  },
+  {
+    id: 6,
+    title: 'Agentic Developer Portfolio & OpenCode Swarm',
+    description: 'Multi-agent orchestrated portfolio engineered with OpenCode v2 concurrent sub-agents (architect, ui-builder, content-engineer, qa-reviewer), modular ES6+ JS, and Tailwind CSS. Demonstrates agentic development workflows and clean modular separation of concerns.',
+    category: 'Full-Stack',
+    tech: ['OpenCode v2', 'Tailwind CSS', 'ES6+', 'Modular JS', 'IntersectionObserver', 'Python'],
+    image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-agentic-portfolio.svg',
+    demo: 'https://mosochife.github.io/portfolio/',
+    repo: 'https://github.com/mosochife/portfolio',
   },
 ];
 

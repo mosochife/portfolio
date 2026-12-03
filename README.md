@@ -27,7 +27,7 @@ A sleek, dark-first modern developer portfolio showcasing full-stack web archite
 |--------|------|
 | **GitHub** | [https://github.com/mosochife](https://github.com/mosochife) |
 | **Portfolio** | [https://mosochife.github.io/portfolio/](https://mosochife.github.io/portfolio/) |
-| **Email** | <ochife.moses@example.com> |
+| **Email** | <ochifemoses1988@gmail.com> |
 
 *Feel free to reach out for collaborations, remote roles, or mentorship opportunities within the African tech ecosystem.*
 
