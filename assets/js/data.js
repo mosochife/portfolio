@@ -1,15 +1,16 @@
 // assets/js/data.js — Portfolio data for Ochife Moses (mosochife)
-// Full-Stack Software Engineer & Frontend Developer based in Otukpo, Nigeria
-// TODO: Director customize — Swap repo URLs, add new projects, update contact details
+// Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder
+// Based in Otukpo, Nigeria | Building tools that solve real problems | Available for hire
 
 // Personal info
 export const PERSON = {
   name: 'Ochife Moses',
-  tagline: 'Full-Stack Software Engineer & Frontend Developer',
-  role: 'Software Engineer',
+  tagline: 'Building tools that solve real problems',
+  role: 'Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder',
   location: 'Otukpo, Nigeria',
   email: 'ochife.moses@example.com',
   github: 'https://github.com/mosochife',
+  availability: 'Available for hire',
 };
 
 // Professional social / public links
@@ -18,14 +19,14 @@ export const SOCIALS = [
   { label: 'Email', url: 'mailto:ochife.moses@example.com', icon: 'email' },
 ];
 
-// Core tech stack — focused on full-stack web architecture & frontend systems
+// Core tech stack — Python Developer, AI Workflows, and Full-Stack Web Engineering focused
 export const TECH_STACK = [
+  { name: 'Python', category: 'backend', level: 'Expert' },
   { name: 'JavaScript', category: 'frontend', level: 'Expert' },
   { name: 'TypeScript', category: 'frontend', level: 'Expert' },
   { name: 'React', category: 'frontend', level: 'Expert' },
   { name: 'Node.js', category: 'backend', level: 'Expert' },
-  { name: 'Python', category: 'backend', level: 'Intermediate' },
-  { name: 'Go', category: 'backend', level: 'Intermediate' },
+  { name: 'Agentic AI Orchestration', category: 'backend', level: 'Intermediate' },
   { name: 'HTML5', category: 'frontend', level: 'Expert' },
   { name: 'CSS3', category: 'frontend', level: 'Expert' },
   { name: 'Tailwind CSS', category: 'frontend', level: 'Expert' },
@@ -72,6 +73,6 @@ export const PROJECTS = [
 // SEO configuration
 export const SEO = {
   title: 'Ochife Moses — Developer Portfolio',
-  description: 'Portfolio of Ochife Moses, Full-Stack Software Engineer & Frontend Developer based in Otukpo, Nigeria showcasing full-stack web architecture and responsive frontend systems.',
+  description: 'Portfolio of Ochife Moses, Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder based in Otukpo, Nigeria showcasing full-stack web architecture and AI-orchestrated workflows.',
   canonical: 'https://mosochife.github.io/portfolio/',
 };

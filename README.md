@@ -1,6 +1,6 @@
 # Ochife Moses Developer Portfolio
 
-A sleek, dark-first modern developer portfolio showcasing full-stack web architecture and responsive frontend systems, built by **Ochife Moses** — a Nigerian Full-Stack Software Engineer & Frontend Developer based in Otukpo.
+A sleek, dark-first modern developer portfolio showcasing full-stack web architecture and AI-orchestrated workflows, built by **Ochife Moses** — a Nigerian Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder based in Otukpo.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-https%3A%2F%2Fmosochife.github.io%2Fportfolio-brightgreen?style=for-the-badge)](https://mosochife.github.io/portfolio/)
 [![Tech Stack](https://img.shields.io/badge/Tech%20Stack-HTML5%20%7C%20Tailwind%20CSS%20%7C%20Vanilla%20ES6%2B%20JS-ff69b4?style=for-the-badge)](https://mosochife.github.io/portfolio/)
@@ -45,6 +45,12 @@ This portfolio is structured with a clean separation of concerns, enabling paral
 | `index.html` | **Shell** — SEO meta tags, OpenGraph, JSON‑LD structured data, and Tailwind CDN. All dynamic content is rendered by `main.js`. |
 | `AGENTS.md` | **Agent swarm rules** — Defines architectural rules and four specialized sub‑agents (`architect`, `ui‑builder`, `content‑engineer`, `qa‑reviewer`) for concurrent workflow. |
 | `.opencode/agents/` | **OpenCode sub‑agent definitions** — YAML‑frontmatter Markdown files for native OpenCode v2 sub‑agent dispatch. |
+
+### About Ochife Moses
+
+**Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder**
+
+Based in Otukpo, Nigeria. I build full-stack web applications and AI-orchestrated frontend systems that power modern businesses. My focus is on Python-driven AI workflows, responsive frontend architecture, and open-source tooling that lowers the barrier to entry for African developers. I'm available for remote work, freelance projects, or full-time roles that impact the African tech ecosystem.
 
 ### How to Add/Edit Projects
 
