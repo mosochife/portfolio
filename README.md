@@ -108,3 +108,6 @@ Agents available:
 - **Google Fonts** — Inter + DM Sans
 - **JSON‑LD** — Person schema for search engines
 - **OpenCode v2** — Sub‑agent swarm workflow
+
+## 🧮 Scientific Voice Calculator
+A hands-free scientific calculator powered by speech recognition (`Web Speech API`) and mathematical expression parsing for rapid voice-driven calculations. Built with Python, TensorFlow.js, and Tailwind CSS.
