@@ -186,19 +186,19 @@
   <main id="main-content">
 
     <!-- ==================== Navigation (rendered by main.js) ==================== -->
-    <nav id="main-nav" class="glass-nav sticky top-0 left-0 right-0 z-50"></nav>
+    <nav id="main-nav"></nav>
 
     <!-- ==================== Hero Section ==================== -->
     <div id="hero" class="min-h-screen relative overflow-hidden pt-20">
       <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center">
-        <div class="inline-block bg-primary/20 text-primary px-4 py-2 rounded-full mb-6 hero-fade">
+        <div class="inline-block bg-primary/20 text-primary px-4 py-2 rounded-full mb-6">
           Available for Hire
         </div>
-        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4 hero-fade">
-          Hello, I'm <span class="text-primary">${PERSON.name}</span>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-4">
+          Hello, I'm Ochife Moses
         </h1>
-        <p class="text-lg md:text-xl max-w-2xl hero-fade mb-8">
-          ${PERSON.tagline}
+        <p class="text-lg md:text-xl max-w-2xl mb-8">
+          Building tools that solve real problems
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="#projects" class="cta-pulse inline-block bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-secondary transition-colors">
@@ -215,23 +215,23 @@
         <div class="w-32 h-32 bg-secondary/10 rounded-full animate-pulse-slow delay-2000"></div>
       </div>
     </section>
-    <!-- /Hero (hero content injected by main.js) -->
+    <!-- /Hero -->
 
     <!-- ==================== About & Tech Stack ==================== -->
     <div id="about" class="py-24 md:py-32">
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <article>
-            <h2 class="text-3xl font-bold mb-6">About ${PERSON.name}</h2>
+            <h2 class="text-3xl font-bold mb-6">Ochife Moses</h2>
             <p>
-              ${PERSON.role}. Based in ${PERSON.location}. I build full-stack web applications and AI-orchestrated frontend systems that power modern businesses. I'm particularly interested in Python-driven AI workflows, responsive frontend architecture, and open-source tooling that lowers the barrier to entry for African developers. My focus is on crafting scalable solutions that combine robust backend Python systems with polished, accessible frontend interfaces.
+              Python Developer | Aspiring AI Engineer | Full-Stack & Frontend Builder. Based in Otukpo, Nigeria. I build full-stack web applications and AI-orchestrated frontend systems that power modern businesses. I'm particularly interested in Python-driven AI workflows, responsive frontend architecture, and open-source tooling that lowers the barrier to entry for African developers. My focus is on crafting scalable solutions that combine robust backend Python systems with polished, accessible frontend interfaces.
             </p>
             <ul class="list-disc list-inside space-y-2 mt-4">
               <li>Building full-stack systems with Python, Node.js, and Go</li>
               <li>Containerizing workloads with Docker & Kubernetes</li>
               <li>Deploying on AWS with AI-augmented monitoring</li>
-              <li>Mentoring junior developers in the Otukpo tech community</li>
               <li>Implementing Agentic AI orchestration for automated testing and deployment</li>
+              <li>Mentoring junior developers in the Otukpo tech community</li>
             </ul>
           </article>
           <aside>
@@ -269,15 +269,19 @@
         <p class="text-lg mb-8">Let's collaborate on something interesting. I'm open to remote work, freelance projects, or full-time roles that impact the African tech ecosystem.</p>
 
         <div class="flex justify-center space-x-8 mb-8">
-          ${SOCIALS.map(s => `
-            <a href="${s.url}" target="_blank" rel="noopener" class="text-gray-300 hover:text-primary transition-colors text-lg">
-              ${s.label}
-            </a>
-          `).join('')}
+          <a href="https://github.com/mosochife" target="_blank" rel="noopener" class="text-gray-300 hover:text-primary transition-colors text-lg">
+            GitHub
+          </a>
+          <a href="https://mosochife.github.io/portfolio/" target="_blank" rel="noopener" class="text-gray-300 hover:text-primary transition-colors text-lg">
+            Portfolio
+          </a>
+          <a href="mailto:ochifemoses1988@gmail.com" class="text-gray-300 hover:text-primary transition-colors text-lg">
+            Email
+          </a>
         </div>
 
         <div class="mb-8">
-          <p class="text-gray-400 mb-2">Email: <span class="font-medium" id="email-display">${PERSON.email}</span></p>
+          <p class="text-gray-400 mb-2">Email: <span class="font-medium" id="email-display">ochifemoses1988@gmail.com</span></p>
         </div>
 
         <div class="flex justify-center">
@@ -328,115 +332,10 @@
 
   <!-- ==================== JavaScript Modules ==================== -->
   <script type="module">
-    import { init, PERSON, SOCIALS, TECH_STACK, PROJECTS, SEO } from './assets/js/main.js';
+    import { init } from './assets/js/main.js';
 
-    // Wait for DOMContentLoaded before rendering
-    document.addEventListener('DOMContentLoaded', () => {
-      // Initialize the app (renders all sections)
-      init();
-
-      // === IntersectionObserver for scroll-reveal ===
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
-      );
-
-      // Observe all .reveal elements (about sections, tech stack, projects, contact)
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-      // === Hero fade-in on load ===
-      const heroFades = document.querySelectorAll('.hero-fade');
-      heroFades.forEach((el, i) => {
-        setTimeout(() => el.classList.add('in'), 200 * i);
-      });
-
-      // === Scroll-to-top button logic ===
-      const scrollTopBtn = document.getElementById('scroll-top');
-      if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
-          if (window.scrollY > 400) {
-            scrollTopBtn.classList.add('visible');
-          } else {
-            scrollTopBtn.classList.remove('visible');
-          }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-
-      // === Project modal logic ===
-      const modal = document.getElementById('project-modal');
-      const modalClose = document.getElementById('modal-close');
-      const modalTitle = document.getElementById('modal-title');
-      const modalImage = document.getElementById('modal-image');
-      const modalCategory = document.getElementById('modal-category');
-      const modalTech = document.getElementById('modal-tech');
-      const modalDesc = document.getElementById('modal-desc');
-      const modalRepo = document.getElementById('modal-repo');
-      const modalDemo = document.getElementById('modal-demo');
-
-      // Open modal when a project card is clicked
-      const projectCards = document.querySelectorAll('#project-cards .project-card');
-      projectCards.forEach(card => {
-        card.addEventListener('click', (e) => {
-          // Don't open modal if clicking on buttons/links inside the card
-          if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.className.includes('filter-pill')) return;
-
-          const project = Array.from(PROJECTS).find(p => p.title === card.querySelector('h3').textContent);
-          if (!project) return;
-
-          modalTitle.textContent = project.title;
-          modalImage.src = project.image || `https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-${project.title.toLowerCase().replace(/\s+/g, '-')}.svg`;
-          modalCategory.textContent = `Category: ${project.category}`;
-          modalTech.textContent = `Tech: ${project.tech.join(', ')}`;
-          modalDesc.textContent = project.description;
-          modalRepo.href = project.repo;
-          modalDemo.href = project.demo;
-          modal.classList.add('open');
-          document.body.style.overflow = 'hidden'; // prevent scroll while modal open
-        });
-      });
-
-      // Close modal on close button click
-      modalClose.addEventListener('click', () => {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-
-      // Close modal on overlay click
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('open');
-          document.body.style.overflow = '';
-        }
-      });
-
-      // Close modal on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
-          modal.classList.remove('open');
-          document.body.style.overflow = '';
-        }
-      });
-
-      // === Dynamic copyright year ===
-      const yearSpan = document.querySelector('.copyright-year');
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
-
-      // Initialize data.js exports for use in HTML (if needed)
-      window.PERSON = PERSON;
-      window.SOCIALS = SOCIALS;
-    });
+    // DOMContentLoaded ensures the HTML is parsed before we try to render
+    document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
