@@ -109,5 +109,11 @@ Agents available:
 - **JSON‑LD** — Person schema for search engines
 - **OpenCode v2** — Sub‑agent swarm workflow
 
+### 📬 Salutia
+**Multi-tenant greeting and announcement platform built for Nigerian schools and hotels to send AI-drafted seasonal greetings and notices via Email and DND-compliant SMS, featuring consent tracking, +234 CSV contact imports, and 160-character GSM-7 SMS guardrails.**
+- **Tech Stack**: Python, Flask, SQLAlchemy, Tailwind CSS, Brevo & Termii APIs, Pytest
+- **Repo**: https://github.com/mosochife/Salutia
+- **Demo**: https://salutia.vercel.app
+
 ## 🧮 Scientific Voice Calculator
 A hands-free scientific calculator powered by speech recognition (`Web Speech API`) and mathematical expression parsing for rapid voice-driven calculations. Built with Python, TensorFlow.js, and Tailwind CSS.

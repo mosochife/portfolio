@@ -71,12 +71,12 @@ export const PROJECTS = [
   {
     id: 4,
     title: 'Salutia',
-    description: 'Digital health and wellness companion tool built to simplify personal health tracking, guided wellness routines, and accessible everyday care insights, built with Python, Node.js, and Tailwind CSS.',
+    description: 'Multi-tenant greeting and announcement platform built for Nigerian schools and hotels to send AI-drafted seasonal greetings and notices via Email and DND-compliant SMS, featuring consent tracking, +234 CSV contact imports, and 160-character GSM-7 SMS guardrails.',
     category: 'Full-Stack',
-    tech: ['Python', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'HTML5', 'JavaScript'],
+    tech: ['Python', 'Flask', 'SQLAlchemy', 'Tailwind CSS', 'Brevo & Termii APIs', 'Pytest'],
     image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main-project-salutia.svg',
     demo: 'https://salutia.vercel.app',
-    repo: 'https://github.com/mosochife/salutia',
+    repo: 'https://github.com/mosochife/Salutia',
   },
   {
     id: 5,
