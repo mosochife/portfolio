@@ -11,6 +11,7 @@ export const PERSON = {
   email: 'ochifemoses1988@gmail.com',
   github: 'https://github.com/mosochife',
   availability: 'Available for hire',
+  cvUrl: 'assets/docs/Ochife_Moses_Internship_CV.pdf',
 };
 
 // Professional social / public links

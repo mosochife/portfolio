@@ -29,8 +29,9 @@ A sleek, dark-first modern developer portfolio showcasing full-stack web archite
 | **LinkedIn** | [https://www.linkedin.com/in/ochife-moses](https://www.linkedin.com/in/ochife-moses) |
 | **Portfolio** | [https://mosochife.github.io/portfolio/](https://mosochife.github.io/portfolio/) |
 | **Email** | <ochifemoses1988@gmail.com> |
+| **CV** | [Ochife_Moses_Internship_CV.pdf](assets/docs/Ochife_Moses_Internship_CV.pdf) |
 
-*Feel free to reach out for collaborations, remote roles, or mentorship opportunities within the African tech ecosystem.*
+*Feel free to reach out for collaborations, remote roles, or mentorship opportunities within the African tech ecosystem. Your CV is also available for download below.*
 
 ---
 

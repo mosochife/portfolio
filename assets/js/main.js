@@ -98,6 +98,9 @@ function renderHero() {
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           ${ctaPrimary}
+          <a href="assets/docs/Ochife_Moses_Internship_CV.pdf" download="Ochife_Moses_Internship_CV.pdf" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-secondary transition-colors dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+            Download CV
+          </a>
           ${ctaSecondary}
         </div>
       </div>
@@ -261,6 +264,7 @@ function renderContact() {
         <div class="mt-8 flex justify-center">
           <p class="text-gray-400 mb-2">Email: <span class="font-medium" id="email-display">${PERSON.email}</span></p>
           ${emailCopyBtn}
+          <a href="assets/docs/Ochife_Moses_Internship_CV.pdf" download="Ochife_Moses_Internship_CV.pdf" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-secondary transition-colors dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 mt-2">Download CV</a>
         </div>
       </div>
     </section>
