@@ -16,6 +16,7 @@ export const PERSON = {
 // Professional social / public links
 export const SOCIALS = [
   { label: 'GitHub', url: 'https://github.com/mosochife', icon: 'github' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ochife-moses', icon: 'linkedin' },
   { label: 'Email', url: 'mailto:ochifemoses1988@gmail.com', icon: 'email' },
 ];
 

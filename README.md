@@ -26,6 +26,7 @@ A sleek, dark-first modern developer portfolio showcasing full-stack web archite
 | Medium | Link |
 |--------|------|
 | **GitHub** | [https://github.com/mosochife](https://github.com/mosochife) |
+| **LinkedIn** | [https://www.linkedin.com/in/ochife-moses](https://www.linkedin.com/in/ochife-moses) |
 | **Portfolio** | [https://mosochife.github.io/portfolio/](https://mosochife.github.io/portfolio/) |
 | **Email** | <ochifemoses1988@gmail.com> |
 
