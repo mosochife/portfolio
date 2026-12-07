@@ -235,6 +235,204 @@ function initProjectFilters() {
 }
 
 /**
+ * Render the Idoma FlashApp semantic search & AI tutor panel.
+ */
+function renderIdomaTutor() {
+  const tutorSection = document.getElementById('idoma-tutor');
+  if (!tutorSection) return;
+
+  // Sample Idoma words for initial display
+  const sampleWords = [
+    { word: 'àkwá', meaning: 'cloth', tone: 'high-low', example: 'Mẹ̀kwá ó se' },
+    { word: 'kpokọ', meaning: 'to spend', tone: 'high', example: 'Kpọ̀ udo' },
+    { word: 'òmọ', meaning: 'child', tone: 'low', example: 'Mọ̀mọ̀ ó jùmọ' },
+    { word: 'sọ́', meaning: 'to plant', tone: 'low', example: 'Sọ̀ okpọ̀' },
+  ];
+
+  // Build the tutor HTML
+  const tutorHtml = `
+    <section id="idoma-tutor" class="py-24 bg-gray-950 text-white">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="mb-12">
+          <h2 class="text-3xl font-bold mb-6">🔍 Semantic Search & AI Idoma Tutor</h2>
+          <p class="text-lg text-gray-400 mb-8">
+            Search by English meaning or Idoma word. The system disambiguates homographs
+            (words with same spelling but different tones/meanings) and provides grounded
+            explanations with exact source citations.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Search Form -->
+          <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm text-gray-300 mb-2"
+                  >Search query:</label
+                >
+                <input
+                  type="text"
+                  id="idoma-query"
+                  placeholder="e.g. 'cloth', 'spend', 'child'"
+                  class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div>
+                <label class="block text-sm text-gray-300 mb-2"
+                  >Top k results:</label
+                >
+                <select
+                  id="idoma-k"
+                  class="bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white"
+                >
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <button
+                id="idoma-search-btn"
+                class="bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-secondary transition-colors"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Area -->
+          <div id="idoma-results" class="grid grid-cols-1 gap-4">
+            <!-- Results will be populated by JavaScript -->
+          </div>
+
+          <!-- Grounded Answer Area -->
+          <div id="idoma-answer" class="mt-8 p-6 bg-gray-800/50 backdrop-blur-sm rounded-2xl">
+            <h3 class="text-xl font-bold mb-4">AI Tutor Answer</h3>
+            <div id="idoma-answer-text">Enter a query to get a grounded Idoma language explanation.</div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-gray-700">
+          <p class="text-sm text-gray-400">
+            <strong>Note:</strong> Idoma is a tonal language — the same spelling with
+            different tones can have completely different meanings. This system uses
+            TF-IDF + character n-gram cosine similarity as a zero-dependency fallback
+            when sentence-transformers/faiss/chromadb are not available, ensuring
+            offline-capable operation without API keys.
+          </p>
+        </div>
+      </div>
+    </section>
+  `;
+
+  tutorSection.innerHTML = tutorHtml;
+
+  // Initialize search functionality
+  initIdomaSearch();
+}
+
+/** Initialize the Idoma search functionality */
+function initIdomaSearch() {
+  const searchBtn = document.getElementById('idoma-search-btn');
+  const queryInput = document.getElementById('idoma-query');
+  const kSelect = document.getElementById('idoma-k');
+  const resultsDiv = document.getElementById('idoma-results');
+  const answerDiv = document.getElementById('idoma-answer');
+  const answerText = document.getElementById('idoma-answer-text');
+
+  if (!searchBtn || !queryInput || !resultsDiv || !answerDiv || !answerText) {
+    return;
+  }
+
+  // Handle search
+  searchBtn.addEventListener('click', () => {
+    const query = queryInput.value.trim();
+    const k = intSelect ? parseInt(kSelect.value) : 3;
+
+    if (!query) {
+      alert('Please enter a search query');
+      return;
+    }
+
+    // Show loading state
+    resultsDiv.innerHTML = '<p class="text-gray-400">Searching...</p>';
+    answerText.innerHTML =
+      'Enter a query to get a grounded Idoma language explanation.';
+
+    // Call the Flask API
+    fetch(`/api/rag-tutor?query=${encodeURIComponent(query)}&k=${k}`)
+      .then((response) => response.json())
+      .then((data) => {
+        // Display source cards
+        const sourceCards = data.source_cards || [];
+        resultsDiv.innerHTML = '';
+
+        if (sourceCards.length === 0) {
+          resultsDiv.innerHTML = '<p class="text-gray-400">No matching Idoma entries found.</p>';
+        } else {
+          sourceCards.forEach((card) => {
+            const tonal = card.tonal_context || '';
+            const meaning = card.english_meaning || '';
+            const word = card.word || '';
+            const example = card.usage_example || '';
+            const definition = card.definition || '';
+            const score = card.similarity_score || 0;
+
+            const cardHtml = `
+              <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-600">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style="background: #eab308;">
+                    <span class="font-bold text-gray-900">${card.rank}</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-medium text-white truncate">${word}</p>
+                    <p class="text-sm text-gray-300">${meaning}</p>
+                    ${tonal
+                      ? `<p class="text-xs text-gray-400">${tonal}</p>`
+                      : ''}
+                    ${example
+                      ? `<p class="text-xs italic text-gray-300">"${example}"</p>`
+                      : ''}
+                    ${definition
+                      ? `<p class="text-xs text-gray-300">${definition}</p>`
+                      : ''}
+                    <p class="text-xs text-primary">Similarity: ${score.toFixed(3)}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+            resultsDiv.innerHTML += cardHtml;
+          });
+        }
+
+        // Display grounded answer
+        if (data.refusal_note) {
+          answerText.innerHTML = data.refusal_note;
+        } else if (data.answer) {
+          answerText.innerHTML = data.answer;
+        } else {
+          answerText.innerHTML =
+            'No answer available. Please try a different query.';
+        }
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+        resultsDiv.innerHTML =
+          '<p class="text-red-400">Error performing search. Please try again.</p>';
+        answerText.innerHTML =
+          'An error occurred. Please try a different query.';
+      });
+  });
+
+  // Allow pressing Enter to search
+  queryInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      searchBtn.click();
+    }
+  });
+}
+
+/**
  * Render the Contact section with email copy and direct links.
  */
 function renderContact() {
@@ -293,7 +491,10 @@ export function init() {
   renderProjects();
   renderContact();
 
-  // Theme toggle — toggles data-theme attribute (Tailwind CDN supported values: "dark", "light")
+  // Render Idoma Tutor panel
+  renderIdomaTutor();
+
+// Theme toggle — toggles data-theme attribute (Tailwind CDN supported values: "dark", "light")
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     // Set initial theme from localStorage or system preference

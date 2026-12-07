@@ -38,6 +38,29 @@ export const TECH_STACK = [
   { name: 'AWS', category: 'cloud', level: 'Intermediate' },
 ];
 
+// Idoma FlashApp semantic search and AI-powered language tutor
+export const IDOMA_TUTOR = {
+  title: 'Idoma FlashApp — Semantic Search & AI Tutor',
+  description:
+    'Interactive semantic vector search and grounded RAG (Retrieval-Augmented Generation) language tutor for the Idoma language, featuring homograph disambiguation and offline-capable vector search.',
+  category: 'AI & Language Preservation',
+  tech: [
+    'Python',
+    'Flask',
+    'sentence-transformers',
+    'faiss',
+    'chromadb',
+    'NumPy',
+    'scikit-learn',
+    'TF-IDF n-gram fallback',
+    'React',
+    'Tailwind CSS',
+  ],
+  image: 'https://cdn.jsdelivr.net/gh/mosochife/portfolio-assets@main/project-idoma-flashapp.svg',
+  demo: 'https://idoma-flashapp.vercel.app',
+  repo: 'https://github.com/mosochife/idoma-flashapp',
+};
+
 // Featured projects — curated for Ochife Moses's civic-tech, language preservation, health-tech, and voice-AI practice
 export const PROJECTS = [
   {
